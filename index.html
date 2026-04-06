@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rindu yang Belajar Diam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0f14 0%, #1a1a24 50%, #0c0c12 100%);
+      color: #e8e6e1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 680px;
+      padding: 60px 48px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(255, 255, 255, 0.02);
+      animation: fadeInUp 1.5s ease-out;
+      margin: 20px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Decorative line above title */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      color: #f5f3ef;
+      text-shadow: 0 2px 20px rgba(255, 255, 255, 0.1);
+      animation: fadeIn 2s ease-out 0.3s both;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: #a8a5a0;
+      margin-bottom: 48px;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      animation: fadeIn 2s ease-out 0.6s both;
+      position: relative;
+      display: inline-block;
+    }
+
+    .subtitle::before,
+    .subtitle::after {
+      content: "—";
+      margin: 0 12px;
+      opacity: 0.4;
+    }
+
+    .poem {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 2.2;
+      text-align: left;
+      white-space: pre-line;
+      color: #d4d1cc;
+      padding: 0 20px;
+      position: relative;
+      animation: fadeIn 2s ease-out 0.9s both;
+    }
+
+    /* Elegant left border with gradient */
+    .poem::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10%;
+      height: 80%;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(255, 255, 255, 0.2) 20%,
+        rgba(255, 255, 255, 0.2) 80%,
+        transparent
+      );
+    }
+
+    .stanza {
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateX(-10px);
+      animation: slideIn 0.8s ease-out forwards;
+    }
+
+    .stanza:nth-child(1) { animation-delay: 1.0s; }
+    .stanza:nth-child(2) { animation-delay: 1.2s; }
+    .stanza:nth-child(3) { animation-delay: 1.4s; }
+    .stanza:nth-child(4) { animation-delay: 1.6s; }
+    .stanza:nth-child(5) { animation-delay: 1.8s; }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .stanza:hover {
+      color: #f5f3ef;
+      transition: color 0.3s ease;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      color: #8a8782;
+      text-align: center;
+      font-style: italic;
+      animation: fadeIn 2s ease-out 2s both;
+    }
+
+    .author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: #b8b5b0;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      margin-top: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .container {
+        padding: 40px 28px;
+        margin: 16px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .poem {
+        font-size: 1rem;
+        padding: 0 16px;
+        line-height: 2;
+      }
+    }
+
+    /* Subtle glow effect on hover */
+    .container:hover {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 120px rgba(255, 255, 255, 0.03);
+      transition: box-shadow 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <h1>Rindu yang Belajar Diam</h1>
+    <div class="subtitle">Dari rindu yang belajar diam</div>
+
+    <div class="poem">
+      <div class="stanza">Aku pernah menunggu di tempat yang sama, berharap langkahmu ingat jalan pulang. Saat dunia menyuruhku bergerak, aku diam— karena hatiku tertinggal bersamamu.</div>
+
+      <div class="stanza">Lalu jarak datang tanpa permisi, mengajarkanku mencintai dari jauh. Aku menyimpanmu di ingatan, di potongan waktu, di foto-foto yang tak pernah benar-benar pudar.</div>
+
+      <div class="stanza">Aku mencintaimu, tapi aku belajar melepas genggaman. Bukan karena rasa itu mati, melainkan karena aku tak ingin kita saling melukai dengan rindu yang dipaksa.</div>
+
+      <div class="stanza">Sekarang aku mencoba bahagia lagi, pelan-pelan, dengan luka yang masih bernapas. Bukan tanpamu— tapi dengan kenanganmu yang kupeluk lebih dewasa.</div>
+
+      <div class="stanza">Jika suatu hari hatimu bertanya, ketahuilah: aku tidak pernah berhenti mencintaimu. Aku hanya belajar mencintai tanpa harus memiliki.</div>
+    </div>
+
+    <footer>
+      <div class="author">— fajar</div>
+      <div class="note">dari ruang hampa yang tak pernah kau lirik</div>
+    </footer>
+  </div>
+
+  <script>
+    // Generate floating particles
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 30;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+      particle.style.animationDelay = Math.random() * 10 + 's';
+      particle.style.opacity = Math.random() * 0.5 + 0.1;
+      particlesContainer.appendChild(particle);
+    }
+
+    // Add subtle parallax effect on mouse move
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      
+      document.querySelector('.container').style.transform = 
+        `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
